@@ -1,6 +1,5 @@
 locals {
-  # Legacy default tags have no md-instance, only md-package (the name_prefix).
-  filter = "metric.type=\"${var.alarm_configuration.metric_type}\" AND resource.type=\"${var.alarm_configuration.resource_type}\" AND metadata.user_labels.${try("md-instance=\"${var.md_metadata.default_tags["md-instance"]}\"", "md-package=\"${var.md_metadata.default_tags["md-package"]}\"")}"
+  filter = "metric.type=\"${var.alarm_configuration.metric_type}\" AND resource.type=\"${var.alarm_configuration.resource_type}\" AND metadata.user_labels.md-instance=\"${var.md_metadata.default_tags["md-instance"]}\""
   # this is used as the _required_ argument `display_name`, which is essentially the GUID for the alarm.
   # packages can have multiple alarms of each type, so we need more than the name_prefix here
   alarm_id = "${var.md_metadata.name_prefix}-${lower(replace(var.display_name, " ", ""))}"

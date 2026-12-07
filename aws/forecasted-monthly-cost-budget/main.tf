@@ -32,9 +32,8 @@ resource "aws_budgets_budget" "main" {
 
   cost_filter {
     name = "TagKeyValue"
-    # Legacy default tags have no md-instance, only md-package (the name_prefix).
     values = [
-      try("md-instance${"$"}${var.md_metadata.default_tags["md-instance"]}", "md-package${"$"}${var.md_metadata.default_tags["md-package"]}")
+      "md-instance${"$"}${var.md_metadata.default_tags["md-instance"]}"
     ]
   }
 
